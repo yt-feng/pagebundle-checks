@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pagebundle-checks"
+version = "0.1.0"
+description = "Offline checks for static HTML exports, sitemaps and localized JSON"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+pagebundle = "pagebundle.__main__:main"
+
+[tool.setuptools]
+packages = ["pagebundle"]
