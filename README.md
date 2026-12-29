@@ -70,4 +70,23 @@ Use `sitemap_paths(xml, origin, video=True)` to require a video extension on eac
 python3 -B -m unittest discover -s tests -v
 ```
 
-The tests use synthetic snapshots and byte strings. The CI job runs only this test suite with read-only repository permissions.
+The tests use synthetic snapshots and byte strings. The offline job uses read-only repository permissions.
+
+## Compatibility checks
+
+Run `python3 -B -m unittest test_compatibility test_contracts` to test the adapter
+offline. The separate Compatibility workflow reads approved examples from a
+single-repository GitHub App installation per profile. It checks the default
+branch, selected branch heads and same-repository pull requests. It ignores
+forks. Input files are data only. No external code runs, and the job keeps no
+private files, caches or artifacts.
+
+The owner can preview on the default branch or select `record` to add a check
+to each tested revision. Each check covers only the selected library interface.
+A changed reference fragment requires review. Identical results are not posted
+twice. Scheduled checks require the repository variable `CONTRACT_CHECKS` to
+equal `enabled`. Store each profile's client ID, private key, repository name,
+numeric ID and JSON specification in repository secrets. Do not commit fixtures.
+
+The adapter checks paired JSON dictionaries. A target dictionary can opt into
+extra keys while preserving every source entry.
